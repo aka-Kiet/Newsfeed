@@ -1,0 +1,76 @@
+<%- include('../partials/header', { activePage: 'categories' }) %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold text-dark mb-0">
+            <i class="fas fa-tags me-2 text-primary"></i>Quản lý Danh mục
+        </h3>
+        <small class="text-muted">Phân loại bài viết giúp người đọc dễ dàng tìm kiếm nội dung.</small>
+    </div>
+    <a href="/admin/categories/create" class="btn btn-primary fw-bold">
+        <i class="fas fa-plus me-1"></i> Thêm danh mục
+    </a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        
+        <% if (categories.length > 0) { %>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light text-secondary">
+                        <tr>
+                            <th class="ps-4" width="10%">ID</th>
+                            <th width="40%">Tên danh mục</th>
+                            <th width="35%">Slug (Đường dẫn)</th>
+                            <th class="text-end pe-4" width="15%">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% categories.forEach(cat => { %>
+                        <tr>
+                            <td class="ps-4 text-muted fw-bold">#<%= cat.id %></td>
+                            <td>
+                                <span class="fw-bold text-dark"><%= cat.name %></span>
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-secondary border font-monospace">
+                                    /category/<%= cat.slug %>
+                                </span>
+                            </td>
+                            <td class="text-end pe-4">
+                                <a href="/admin/categories/edit/<%= cat.id %>" class="btn btn-outline-primary btn-sm border-0" title="Sửa">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="/admin/categories/delete/<%= cat.id %>" class="btn btn-outline-danger btn-sm border-0" 
+                                   onclick="return confirm('Cảnh báo: Xóa danh mục này có thể ảnh hưởng đến các bài viết thuộc về nó. Bạn chắc chắn chứ?')" title="Xóa">
+                                    <i class="fas fa-trash-alt"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="card-footer bg-white py-3">
+                <small class="text-muted">Tổng cộng: <strong><%= categories.length %></strong> chuyên mục</small>
+            </div>
+
+        <% } else { %>
+            <div class="text-center py-5">
+                <div class="mb-3">
+                    <i class="fas fa-folder-open fa-3x text-muted opacity-25"></i>
+                </div>
+                <h6 class="text-muted">Chưa có danh mục nào</h6>
+                <p class="small text-secondary mb-3">Hãy tạo danh mục đầu tiên để phân loại bài viết.</p>
+                <a href="/admin/categories/create" class="btn btn-sm btn-outline-primary">
+                    Tạo ngay
+                </a>
+            </div>
+        <% } %>
+
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

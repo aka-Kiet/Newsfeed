@@ -1,0 +1,61 @@
+<%- include('partials/header') %>
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8">
+            <h4 class="mb-4 border-bottom border-primary pb-2">
+                Kết quả tìm kiếm cho: <span class="text-danger">"<%= keyword %>"</span>
+                <small class="text-muted fs-6 ms-2">(<%= posts.length %> kết quả)</small>
+            </h4>
+
+            <% if(posts.length === 0) { %>
+                <div class="alert alert-warning text-center py-4">
+                    <i class="fas fa-search fa-2x mb-3 text-muted"></i>
+                    <p class="mb-0">Không tìm thấy bài viết nào phù hợp.</p>
+                    <small>Hãy thử tìm với từ khóa khác.</small>
+                </div>
+            <% } else { %>
+                <% posts.forEach(post => { %>
+                <div class="card mb-3 border-0 shadow-sm">
+                    <div class="row g-0">
+                        <div class="col-md-4">
+                            <a href="/post/<%= post.slug %>">
+                                <img src="<%= post.image_url %>" class="img-fluid rounded-start h-100 object-fit-cover" style="min-height: 160px; width: 100%;">
+                            </a>
+                        </div>
+                        <div class="col-md-8">
+                            <div class="card-body">
+                                <h5 class="card-title fw-bold">
+                                    <a href="/post/<%= post.slug %>" class="text-decoration-none text-dark hover-primary">
+                                        <%= post.title %>
+                                    </a>
+                                </h5>
+                                <div class="mb-2 text-muted small">
+                                    <span class="badge bg-light text-dark border me-2"><%= post.category ? post.category.name : 'Tin tức' %></span>
+                                    <i class="far fa-clock me-1"></i> <%= new Date(post.createdAt).toLocaleDateString('vi-VN') %>
+                                </div>
+                                <p class="card-text text-secondary line-clamp-2">
+                                    <%- post.content.replace(/<[^>]*>?/gm, '').substring(0, 120) %>...
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <% }) %>
+            <% } %>
+        </div>
+
+        <div class="col-md-4">
+            <div class="alert alert-info">
+                <strong>Mẹo tìm kiếm:</strong> Nhập từ khóa ngắn gọn, chính xác (ví dụ: "iPhone", "Bóng đá", "Vinfast").
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .hover-primary:hover { color: #0d6efd !important; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+</style>
+
+<%- include('partials/footer') %>

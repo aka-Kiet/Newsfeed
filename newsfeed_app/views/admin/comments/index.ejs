@@ -1,0 +1,92 @@
+<%- include('../partials/header', { activePage: 'comments' }) %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold text-dark mb-0">
+            <i class="fas fa-comments me-2 text-primary"></i>Quản lý Bình luận
+        </h3>
+        <small class="text-muted">Kiểm duyệt các ý kiến đóng góp từ người đọc.</small>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        
+        <% if (comments.length > 0) { %>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light text-secondary">
+                        <tr>
+                            <th class="ps-4" width="5%">ID</th>
+                            <th width="15%">Người gửi</th>
+                            <th width="40%">Nội dung bình luận</th>
+                            <th width="25%">Bài viết</th>
+                            <th width="10%">Thời gian</th>
+                            <th class="text-end pe-4" width="5%">Xóa</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% comments.forEach(cmt => { %>
+                        <tr>
+                            <td class="ps-4 text-muted fw-bold">#<%= cmt.id %></td>
+                            
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <img src="https://ui-avatars.com/api/?name=<%= cmt.user ? cmt.user.username : 'Guest' %>&background=random&rounded=true&size=32" class="me-2">
+                                    <span class="fw-bold text-dark small">
+                                        <%= cmt.user ? cmt.user.username : 'Ẩn danh' %>
+                                    </span>
+                                </div>
+                            </td>
+
+                            <td>
+                                <div class="text-secondary fst-italic bg-light p-2 rounded small border">
+                                    "<%= cmt.content.length > 80 ? cmt.content.substring(0, 80) + '...' : cmt.content %>"
+                                </div>
+                            </td>
+
+                            <td>
+                                <% if(cmt.post) { %>
+                                    <a href="/post/<%= cmt.post.slug %>" target="_blank" class="text-decoration-none fw-bold text-primary small">
+                                        <i class="fas fa-external-link-alt me-1"></i>
+                                        <%= cmt.post.title.length > 40 ? cmt.post.title.substring(0, 40) + '...' : cmt.post.title %>
+                                    </a>
+                                <% } else { %>
+                                    <span class="badge bg-secondary">Bài viết đã xóa</span>
+                                <% } %>
+                            </td>
+
+                            <td class="small text-muted">
+                                <%= new Date(cmt.createdAt).toLocaleDateString('vi-VN') %>
+                            </td>
+
+                            <td class="text-end pe-4">
+                                <a href="/admin/comments/delete/<%= cmt.id %>" class="btn btn-outline-danger btn-sm border-0" 
+                                   onclick="return confirm('Bạn có chắc chắn muốn xóa bình luận này không?')" title="Xóa bình luận">
+                                    <i class="fas fa-trash-alt"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card-footer bg-white py-3">
+                <small class="text-muted">Tổng cộng: <strong><%= comments.length %></strong> bình luận trong hệ thống</small>
+            </div>
+
+        <% } else { %>
+            <div class="text-center py-5">
+                <div class="mb-3">
+                    <i class="far fa-comment-dots fa-3x text-muted opacity-25"></i>
+                </div>
+                <h6 class="text-muted">Chưa có bình luận nào</h6>
+                <p class="small text-secondary">Web còn mới nên chưa ai "chém gió" cả.</p>
+            </div>
+        <% } %>
+
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

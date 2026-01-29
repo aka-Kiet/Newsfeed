@@ -1,0 +1,179 @@
+<footer class="bg-dark text-white pt-5 pb-3 mt-0">
+    <div class="container">
+        <div class="row g-4 mb-4">
+    
+            <div class="col-lg-4 col-md-6">
+                <!-- <h3 class="fw-black mb-3">
+                    <%= (webSettings && webSettings.site_name) ? webSettings.site_name : 'NEWSFEED.JS' %>
+                </h3> -->
+                <h3 class="fw-black mb-3">NEWSFEED<span class="text-danger">.JS</span></h3>
+                
+                <p class="text-secondary small">
+                    <%= (webSettings && webSettings.site_desc) ? webSettings.site_desc : 'Trang tin tức tổng hợp nhanh chóng, chính xác.' %>
+                </p>
+                
+                <div class="mt-3">
+                    <% if (webSettings && webSettings.facebook && webSettings.facebook !== '#') { %>
+                        <a href="<%= webSettings.facebook %>" class="btn btn-outline-light btn-sm rounded-circle me-1" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <% } %>
+        
+                    <% if (webSettings && webSettings.twitter && webSettings.twitter !== '#') { %>
+                        <a href="<%= webSettings.twitter %>" class="btn btn-outline-light btn-sm rounded-circle me-1" target="_blank"><i class="fab fa-twitter"></i></a>
+                    <% } %>
+        
+                    <% if (webSettings && webSettings.youtube && webSettings.youtube !== '#') { %>
+                        <a href="<%= webSettings.youtube %>" class="btn btn-outline-light btn-sm rounded-circle me-1" target="_blank"><i class="fab fa-youtube"></i></a>
+                    <% } %>
+        
+                    <% if (webSettings && webSettings.tiktok && webSettings.tiktok !== '#') { %>
+                        <a href="<%= webSettings.tiktok %>" class="btn btn-outline-light btn-sm rounded-circle" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    <% } %>
+                </div>
+            </div>
+        
+            <div class="col-lg-2 col-md-6">
+                <h6 class="text-uppercase fw-bold mb-3 border-bottom border-secondary pb-2 d-inline-block">Chuyên mục</h6>
+                <ul class="list-unstyled text-secondary small">
+                    <% if (typeof categoriesMenu !== 'undefined' && categoriesMenu.length > 0) { %>
+                        <% categoriesMenu.slice(0, 5).forEach(cat => { %>
+                            <li class="mb-2">
+                                <a href="/category/<%= cat.slug %>" class="text-decoration-none text-secondary hover-white">
+                                    <%= cat.name %>
+                                </a>
+                            </li>
+                        <% }) %>
+                        <% if (categoriesMenu.length > 5) { %>
+                            <li class="mt-3">
+                                <a href="#" class="text-decoration-none text-white fw-bold small">
+                                    Xem tất cả <i class="fas fa-arrow-right ms-1"></i>
+                                </a>
+                            </li>
+                        <% } %>
+                    <% } else { %>
+                        <li class="mb-2">Đang cập nhật...</li>
+                    <% } %>
+                </ul>
+            </div>
+        
+            <div class="col-lg-3 col-md-6">
+                <h6 class="text-uppercase fw-bold mb-3 border-bottom border-secondary pb-2 d-inline-block">Liên hệ</h6>
+                <ul class="list-unstyled text-secondary small">
+                    <li class="mb-2">
+                        <i class="fas fa-map-marker-alt me-2 width-20"></i> 
+                        <%= (webSettings && webSettings.contact_address) ? webSettings.contact_address : 'Đang cập nhật địa chỉ' %>
+                    </li>
+                    
+                    <li class="mb-2">
+                        <i class="fas fa-phone-alt me-2 width-20"></i> 
+                        <a href="tel:<%= (webSettings && webSettings.contact_phone) ? webSettings.contact_phone.replace(/\s/g, '') : '#' %>" class="text-secondary text-decoration-none hover-white">
+                            <%= (webSettings && webSettings.contact_phone) ? webSettings.contact_phone : 'Đang cập nhật SĐT' %>
+                        </a>
+                    </li>
+                    
+                    <li class="mb-2">
+                        <i class="fas fa-envelope me-2 width-20"></i> 
+                        <a href="mailto:<%= (webSettings && webSettings.contact_email) ? webSettings.contact_email : '#' %>" class="text-secondary text-decoration-none hover-white">
+                            <%= (webSettings && webSettings.contact_email) ? webSettings.contact_email : 'contact@meganews.vn' %>
+                        </a>
+                    </li>
+                    
+                    <li class="mb-2"><i class="fas fa-shield-alt me-2 width-20"></i> Chính sách bảo mật</li>
+                </ul>
+            </div>
+        
+            <div class="col-lg-3 col-md-6">
+                <h6 class="text-uppercase fw-bold mb-3 border-bottom border-secondary pb-2 d-inline-block">Đăng ký nhận tin</h6>
+                <p class="small text-secondary">Nhận những tin tức nóng hổi nhất mỗi sáng.</p>
+                <form id="newsletterForm">
+                    <div class="input-group mb-2">
+                        <input type="email" id="newsletterEmail" name="email" class="form-control form-control-sm" placeholder="Email của bạn..." required>
+                        <button class="btn btn-danger btn-sm" type="submit">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <small id="newsletterMsg" class="d-block mt-2 fw-bold"></small>
+                </form>
+            </div>
+        
+        </div>
+
+        <hr class="border-secondary">
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-secondary">
+            <p class="mb-0">&copy; 2026 MyNewsfeed Project. All rights reserved.</p>
+            <p class="mb-0">Designed by Gemini AI.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+<script>
+    document.getElementById('newsletterForm').addEventListener('submit', async function(e) {
+        e.preventDefault(); // Chặn việc load lại trang
+        
+        const emailInput = document.getElementById('newsletterEmail');
+        const msgBox = document.getElementById('newsletterMsg');
+        const email = emailInput.value;
+
+        // Reset thông báo
+        msgBox.className = 'd-block mt-2 small text-muted';
+        msgBox.innerText = 'Đang xử lý...';
+
+        try {
+            // Gửi dữ liệu lên Server bằng Fetch API
+            const response = await fetch('/subscribe', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email })
+            });
+
+            const data = await response.json();
+
+            if (data.success) {
+                // Thành công: Hiện chữ xanh, xóa ô input
+                msgBox.className = 'd-block mt-2 small text-success fw-bold';
+                msgBox.innerText = data.message;
+                emailInput.value = ''; 
+            } else {
+                // Thất bại: Hiện chữ đỏ
+                msgBox.className = 'd-block mt-2 small text-danger fw-bold';
+                msgBox.innerText = data.message;
+            }
+
+        } catch (error) {
+            console.error(error);
+            msgBox.innerText = 'Có lỗi xảy ra, vui lòng thử lại.';
+        }
+    });
+
+    function updateClock() {
+        const now = new Date();
+        
+        // Cấu hình định dạng ngày tháng tiếng Việt
+        const options = { weekday: 'long', year: 'numeric', month: '2-digit', day: '2-digit' };
+        let dateString = now.toLocaleDateString('vi-VN', options);
+        // Viết hoa chữ cái đầu (thứ hai -> Thứ Hai)
+        dateString = dateString.charAt(0).toUpperCase() + dateString.slice(1);
+
+        // Lấy giờ phút
+        const timeString = now.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+
+        // Giả lập nhiệt độ (Random từ 28-34 độ cho vui)
+        // Trong thực tế bạn sẽ gọi API thời tiết ở đây
+        const temp = 32; 
+
+        const html = `
+            <i class="far fa-clock me-1 text-warning"></i> ${dateString} | ${timeString} 
+            <span class="ms-2 text-white-50">| TP.HCM ${temp}°C</span>
+        `;
+
+        document.getElementById('live-clock-widget').innerHTML = html;
+    }
+
+    // Chạy ngay lập tức và lặp lại mỗi giây
+    updateClock();
+    setInterval(updateClock, 1000);
+</script>

@@ -1,0 +1,58 @@
+<%- include('partials/header', { activePage: 'posts' }) %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold text-danger"><i class="fas fa-trash-alt me-2"></i>Thùng rác</h4>
+    <a href="/admin" class="btn btn-outline-secondary btn-sm">
+        <i class="fas fa-arrow-left me-1"></i> Quay lại danh sách
+    </a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light text-secondary">
+                    <tr>
+                        <th class="ps-4">Tiêu đề</th>
+                        <th>Người xóa</th>
+                        <th>Ngày xóa</th>
+                        <th class="text-end pe-4">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% posts.forEach(post => { %>
+                    <tr>
+                        <td class="ps-4">
+                            <div class="fw-bold"><%= post.title %></div>
+                            <small class="text-muted">ID: <%= post.id %></small>
+                        </td>
+                        <td><%= post.author ? post.author.username : 'Admin' %></td>
+                        <td class="text-danger small">
+                            <%= new Date(post.deletedAt).toLocaleString('vi-VN') %>
+                        </td>
+                        <td class="text-end pe-4">
+                            <a href="/admin/restore/<%= post.id %>" class="btn btn-success btn-sm" title="Khôi phục">
+                                <i class="fas fa-trash-restore"></i>
+                            </a>
+                            
+                            <a href="/admin/force-delete/<%= post.id %>" class="btn btn-danger btn-sm ms-1" 
+                               onclick="return confirm('Cảnh báo: Hành động này không thể hoàn tác! Bạn có chắc chắn xóa vĩnh viễn?');" title="Xóa vĩnh viễn">
+                                <i class="fas fa-times"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+            
+            <% if(posts.length === 0) { %>
+                <div class="text-center py-5 text-muted">
+                    <i class="fas fa-trash-alt fs-1 mb-3 opacity-25"></i>
+                    <p>Thùng rác trống!</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<%- include('partials/footer') %>

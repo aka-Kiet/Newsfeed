@@ -1,0 +1,93 @@
+<%- include('../partials/header', { activePage: 'profile' }) %>
+
+<div class="container py-5">
+    <div class="row">
+        
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm border-0 text-center p-4">
+                <div class="mb-3">
+                    <img src="https://ui-avatars.com/api/?name=<%= user.username %>&size=128&background=random&rounded=true" class="rounded-circle shadow-sm">
+                </div>
+                <h5 class="fw-bold mb-1"><%= user.username %></h5>
+                <p class="text-muted small"><%= user.email %></p>
+                
+                <div class="d-grid gap-2 mt-3">
+                    <button class="btn btn-outline-primary active" type="button"><i class="fas fa-user me-2"></i>Thông tin cá nhân</button>
+                    <a href="/logout" class="btn btn-outline-danger"><i class="fas fa-sign-out-alt me-2"></i>Đăng xuất</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            
+            <% if (success) { %>
+                <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+                    <i class="fas fa-check-circle me-2"></i> <%= success %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <% } %>
+
+            <% if (error) { %>
+                <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+                    <i class="fas fa-exclamation-triangle me-2"></i> <%= error %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <% } %>
+
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white py-3">
+                    <h6 class="mb-0 fw-bold"><i class="fas fa-id-card me-2 text-primary"></i>Thông tin chung</h6>
+                </div>
+                <div class="card-body p-4">
+                    <form action="/profile/update-info" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label small text-muted fw-bold">Tên hiển thị</label>
+                            <input type="text" name="username" class="form-control" value="<%= user.username %>" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small text-muted fw-bold">Email</label>
+                            <input type="email" name="email" class="form-control" value="<%= user.email %>" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small text-muted fw-bold">Vai trò</label>
+                            <input type="text" class="form-control bg-light" value="<%= user.role === 'admin' ? 'Quản trị viên' : 'Thành viên' %>" disabled>
+                        </div>
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-primary px-4">Lưu thay đổi</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h6 class="mb-0 fw-bold text-danger"><i class="fas fa-key me-2"></i>Đổi mật khẩu</h6>
+                </div>
+                <div class="card-body p-4">
+                    <form action="/profile/change-password" method="POST">
+                        <div class="mb-3">
+                            <label class="form-label small text-muted fw-bold">Mật khẩu hiện tại</label>
+                            <input type="password" name="currentPassword" class="form-control" placeholder="••••••" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label small text-muted fw-bold">Mật khẩu mới</label>
+                                <input type="password" name="newPassword" class="form-control" placeholder="••••••" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label small text-muted fw-bold">Nhập lại mật khẩu mới</label>
+                                <input type="password" name="confirmPassword" class="form-control" placeholder="••••••" required>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <button type="submit" class="btn btn-danger px-4">Cập nhật mật khẩu</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<%- include('../partials/footer') %>

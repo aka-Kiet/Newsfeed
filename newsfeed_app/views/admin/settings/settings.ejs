@@ -1,0 +1,118 @@
+<%- include('../partials/header', { activePage: 'settings' }) %>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold text-dark mb-0">
+            <i class="fas fa-cogs me-2 text-warning"></i>Cấu hình hệ thống
+        </h3>
+        <small class="text-muted">Quản lý thông tin chung, liên hệ và kết nối mạng xã hội.</small>
+    </div>
+</div>
+
+<form action="/admin/settings/update" method="POST">
+    <div class="row">
+        
+        <div class="col-lg-8">
+            
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white py-3 border-bottom">
+                    <h6 class="mb-0 fw-bold text-uppercase text-secondary small">
+                        <i class="fas fa-desktop me-2 text-primary"></i>Thông tin chung
+                    </h6>
+                </div>
+                <div class="card-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-muted small text-uppercase">Tên Website</label>
+                        <input type="text" name="site_name" class="form-control form-control-lg fw-bold" 
+                               value="<%= settings.site_name || '' %>" placeholder="Ví dụ: MEGA NEWS">
+                    </div>
+                    <div class="mb-0">
+                        <label class="form-label fw-bold text-muted small text-uppercase">Mô tả (Chân trang)</label>
+                        <textarea name="site_desc" class="form-control" rows="3" 
+                                  placeholder="Nhập mô tả ngắn về website của bạn..."><%= settings.site_desc || '' %></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white py-3 border-bottom">
+                    <h6 class="mb-0 fw-bold text-uppercase text-secondary small">
+                        <i class="fas fa-map-marker-alt me-2 text-danger"></i>Thông tin liên hệ
+                    </h6>
+                </div>
+                <div class="card-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-muted small text-uppercase">Địa chỉ trụ sở</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light"><i class="fas fa-building"></i></span>
+                            <input type="text" name="contact_address" class="form-control" 
+                                   value="<%= settings.contact_address || '' %>" placeholder="Số nhà, Tên đường, Quận/Huyện...">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Hotline / SĐT</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="fas fa-phone"></i></span>
+                                <input type="text" name="contact_phone" class="form-control" 
+                                       value="<%= settings.contact_phone || '' %>" placeholder="(+84) ...">
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold text-muted small text-uppercase">Email</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="fas fa-envelope"></i></span>
+                                <input type="email" name="contact_email" class="form-control" 
+                                       value="<%= settings.contact_email || '' %>" placeholder="admin@example.com">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+            
+            <div class="card shadow-sm border-0 mb-4 bg-primary text-white">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-1"><i class="fas fa-save me-2"></i>Lưu thay đổi</h5>
+                    <p class="small opacity-75 mb-3">Cập nhật sẽ hiển thị ngay lập tức trên trang chủ.</p>
+                    <button type="submit" class="btn btn-light w-100 fw-bold text-primary">
+                        CẬP NHẬT CẤU HÌNH
+                    </button>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-header bg-white py-3 border-bottom">
+                    <h6 class="mb-0 fw-bold text-uppercase text-secondary small">
+                        <i class="fas fa-share-alt me-2 text-info"></i>Mạng xã hội
+                    </h6>
+                </div>
+                <div class="card-body p-4">
+                    <div class="mb-3 input-group">
+                        <span class="input-group-text bg-white" style="width: 45px; justify-content: center;"><i class="fab fa-facebook-f text-primary"></i></span>
+                        <input type="text" name="facebook" class="form-control" placeholder="Link Facebook" value="<%= settings.facebook || '' %>">
+                    </div>
+                    <div class="mb-3 input-group">
+                        <span class="input-group-text bg-white" style="width: 45px; justify-content: center;"><i class="fab fa-youtube text-danger"></i></span>
+                        <input type="text" name="youtube" class="form-control" placeholder="Link Youtube" value="<%= settings.youtube || '' %>">
+                    </div>
+                    <div class="mb-3 input-group">
+                        <span class="input-group-text bg-white" style="width: 45px; justify-content: center;"><i class="fab fa-tiktok text-dark"></i></span>
+                        <input type="text" name="tiktok" class="form-control" placeholder="Link Tiktok" value="<%= settings.tiktok || '' %>">
+                    </div>
+                    <div class="mb-3 input-group">
+                        <span class="input-group-text bg-white" style="width: 45px; justify-content: center;"><i class="fab fa-twitter text-info"></i></span>
+                        <input type="text" name="twitter" class="form-control" placeholder="Link Twitter" value="<%= settings.twitter || '' %>">
+                    </div>
+                    <small class="text-muted d-block mt-2 fst-italic">* Để trống hoặc điền dấu # để ẩn icon trên web.</small>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</form>
+
+<%- include('../partials/footer') %>

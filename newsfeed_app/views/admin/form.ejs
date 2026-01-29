@@ -1,0 +1,153 @@
+<%- include('partials/header', { activePage: 'posts' }) %>
+
+<style>
+    .img-preview-container { 
+        width: 100%; 
+        height: 200px; 
+        border: 2px dashed #dee2e6; 
+        border-radius: 6px; 
+        display: flex; 
+        align-items: center; 
+        justify-content: center; 
+        overflow: hidden; 
+        background: #f8f9fa;
+        position: relative;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .img-preview-container:hover { border-color: #0d6efd; background: #fff; }
+    .img-preview-container img { width: 100%; height: 100%; object-fit: cover; }
+    .img-placeholder { color: #adb5bd; text-align: center; }
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h3 class="fw-bold text-dark mb-0">
+            <i class="fas <%= post ? 'fa-edit' : 'fa-pen-nib' %> me-2 text-primary"></i>
+            <%= post ? 'Chỉnh sửa bài viết' : 'Viết bài mới' %>
+        </h3>
+        <small class="text-muted">Điền đầy đủ thông tin bên dưới để xuất bản.</small>
+    </div>
+    <a href="/admin" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left me-1"></i> Quay lại
+    </a>
+</div>
+
+<form action="<%= post ? '/admin/update/' + post.id : '/admin/store' %>" method="POST" enctype="multipart/form-data">
+    <div class="row">
+        
+        <div class="col-lg-9">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body p-4">
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-uppercase small text-muted">Tiêu đề bài viết</label>
+                        <input type="text" name="title" class="form-control form-control-lg fw-bold" 
+                               placeholder="Nhập tiêu đề bài viết tại đây..." required 
+                               value="<%= post ? post.title : '' %>">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold text-uppercase small text-muted">Nội dung chi tiết</label>
+                        <textarea name="content" class="form-control" rows="20"><%= post ? post.content : '' %></textarea>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-3">
+            
+            <div class="card shadow-sm border-0 mb-3">
+                <div class="card-header bg-white fw-bold text-uppercase small py-3 border-bottom">Xuất bản</div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary fw-bold py-2">
+                            <i class="fas fa-save me-2"></i><%= post ? 'Cập nhật bài viết' : 'Đăng bài ngay' %>
+                        </button>
+                        <a href="/admin" class="btn btn-light text-secondary">Hủy bỏ</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 mb-3">
+                <div class="card-header bg-white fw-bold text-uppercase small py-3 border-bottom">Chuyên mục</div>
+                <div class="card-body">
+                    <select name="categoryId" class="form-select" required>
+                        <option value="" disabled <%= !post ? 'selected' : '' %>>-- Chọn danh mục --</option>
+                        <% categories.forEach(cat => { %>
+                            <option value="<%= cat.id %>" 
+                                <%= (post && post.categoryId == cat.id) ? 'selected' : '' %>>
+                                <%= cat.name %>
+                            </option>
+                        <% }) %>
+                    </select>
+                    <div class="form-text mt-2 small text-muted">
+                        <i class="fas fa-info-circle me-1"></i>Chọn đúng chuyên mục để SEO tốt hơn.
+                    </div>
+                </div>
+            </div>
+
+            <div class="card shadow-sm border-0 mb-3">
+                <div class="card-header bg-white fw-bold text-uppercase small py-3 border-bottom">Ảnh đại diện</div>
+                <div class="card-body text-center">
+                    
+                    <div class="img-preview-container mb-3" onclick="document.getElementById('imageInput').click()">
+                        <% if(post && post.image_url) { %>
+                            <img src="<%= post.image_url %>" id="previewImg">
+                            <div class="img-placeholder" id="placeholderText" style="display: none;">
+                                <i class="fas fa-cloud-upload-alt fa-3x mb-2"></i><br>Bấm để chọn ảnh
+                            </div>
+                        <% } else { %>
+                            <img src="" id="previewImg" style="display: none;">
+                            <div class="img-placeholder" id="placeholderText">
+                                <i class="fas fa-cloud-upload-alt fa-3x mb-2 opacity-50"></i><br>
+                                <span class="small">Bấm để chọn ảnh</span>
+                            </div>
+                        <% } %>
+                    </div>
+
+                    <input type="file" name="image" id="imageInput" class="d-none" accept="image/*" onchange="previewFile()">
+                    <button type="button" class="btn btn-sm btn-outline-primary w-100" onclick="document.getElementById('imageInput').click()">
+                        <i class="fas fa-folder-open me-1"></i> Chọn tệp tin
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</form>
+
+<script>
+    function previewFile() {
+        const preview = document.getElementById('previewImg');
+        const placeholder = document.getElementById('placeholderText');
+        const file = document.getElementById('imageInput').files[0];
+        const reader = new FileReader();
+
+        reader.addEventListener("load", function () {
+            preview.src = reader.result;
+            preview.style.display = 'block';
+            if(placeholder) placeholder.style.display = 'none';
+        }, false);
+
+        if (file) {
+            reader.readAsDataURL(file);
+        }
+    }
+</script>
+
+<script src="https://cdn.tiny.cloud/1/p6opcf63dkhjub48x6huq2qtl46jyxmtqc1yth3fmcsgp5o2/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
+<script>
+    tinymce.init({
+        selector: 'textarea[name="content"]',
+        height: 600,
+        menubar: false,
+        plugins: 'anchor autolink charmap codesample emoticons image link lists media searchreplace table visualblocks wordcount fullscreen',
+        toolbar: 'undo redo | blocks fontfamily fontsize | bold italic underline strikethrough | link image media table | align lineheight | numlist bullist indent outdent | emoticons charmap | removeformat | fullscreen',
+        content_style: 'body { font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size:16px; line-height: 1.6; }',
+        placeholder: 'Bắt đầu viết nội dung tuyệt vời của bạn tại đây...',
+    });
+</script>
+
+<%- include('partials/footer') %>
