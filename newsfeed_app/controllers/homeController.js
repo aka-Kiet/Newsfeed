@@ -280,64 +280,19 @@ exports.subscribe = async (req, res) => {
 // Hàm tạo dữ liệu mẫu (Chạy 1 lần để có data)
 exports.seedData = async (req, res) => {
     try {
-        // Reset DB sạch sẽ (Lưu ý: Thứ tự xóa quan trọng vì ràng buộc khóa ngoại)
-        await sequelize.sync({ force: true }); // force: true sẽ DROP bảng cũ tạo lại từ đầu
+        // force: true nghĩa là XÓA SẠCH BẢNG CŨ
+        await sequelize.sync({ force: true }); 
 
-        // Tạo mật khẩu mã hóa
-        const hashedPassword = await bcrypt.hash('123456', 10); // Pass mặc định là 123456
+        // Gọi lại hàm tạo dữ liệu bên utils (đỡ phải viết lại code)
+        const seedDatabase = require('../utils/seeder');
+        
+        // Vì hàm seedDatabase có check "if userCount > 0", mà ở trên mình vừa xóa sạch rồi
+        // nên gọi nó sẽ tạo lại mới tinh.
+        await seedDatabase();
 
-        // Tạo User với pass đã mã hóa
-        const user1 = await User.create({ username: 'admin', email: 'admin@gmail.com', password: hashedPassword, role: 'admin' });
-        const user2 = await User.create({ username: 'editor', email: 'editor@gmail.com', password: hashedPassword, role: 'editor' });
-
-        // 2. Tạo 4 Danh mục mẫu
-        const cat1 = await Category.create({ name: 'Công Nghệ', slug: 'cong-nghe' });
-        const cat2 = await Category.create({ name: 'Bóng Đá', slug: 'bong-da' });
-        const cat3 = await Category.create({ name: 'Kinh Tế', slug: 'kinh-te' });
-        const cat4 = await Category.create({ name: 'Du Lịch', slug: 'du-lich' });
-        const cats = [cat1, cat2, cat3, cat4];
-
-        // 3. Tạo 20 Bài viết
-        const postsData = [];
-        for (let i = 1; i <= 20; i++) {
-            // Random Category và User
-            const randomCat = cats[Math.floor(Math.random() * cats.length)];
-            const randomUser = Math.random() > 0.5 ? user1 : user2;
-
-            postsData.push({
-                title: `Bài viết test số ${i}`,
-                slug: `bai-viet-test-so-${i}`,
-                content: 'Nội dung demo...',
-                image_url: `https://picsum.photos/seed/${i}/600/400`,
-                status: 'published',
-                categoryId: randomCat.id, // Khóa ngoại
-                userId: randomUser.id     // Khóa ngoại
-            });
-        }
-        await Post.bulkCreate(postsData, { individualHooks: true });
-
-        const defaultSettings = [
-            { key: 'site_name', value: 'NEWSFEED.JS' },
-            { key: 'site_desc', value: 'Trang tin tức tổng hợp nhanh chóng, chính xác, đa chiều. Ứng dụng công nghệ Node.js và EJS.' },
-            { key: 'contact_address', value: 'Tòa nhà TechNews, Quận 1, TP.HCM' },
-            { key: 'contact_phone', value: '(+84) 909 123 456' },
-            { key: 'contact_email', value: 'contact@meganews.vn' },
-            { key: 'facebook', value: 'https://facebook.com' },
-            { key: 'youtube', value: 'https://youtube.com' },
-            { key: 'twitter', value: '#' },
-            { key: 'tiktok', value: '#' }
-        ];
-    
-        for (let item of defaultSettings) {
-            // Tìm xem key đã có chưa, chưa có thì tạo mới
-            await Setting.findOrCreate({
-                where: { key: item.key },
-                defaults: { value: item.value }
-            });
-        }
-        console.log('✅ Web Settings đã sẵn sàng!');
+        res.send('<h1>Đã Reset toàn bộ Database và tạo dữ liệu mới thành công!</h1><a href="/">Về trang chủ</a>');
     } catch (error) {
         console.error(error);
-        res.status(500).send('Lỗi khi tạo dữ liệu mẫu');
+        res.status(500).send('Lỗi khi reset database');
     }
 }

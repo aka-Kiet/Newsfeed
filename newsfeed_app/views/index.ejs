@@ -45,8 +45,8 @@
                         <h2 class="text-white display-5 fw-bold mb-2" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.8);">
                             <%= heroPost.title %>
                         </h2>
-                        <p class="text-white-50 d-none d-md-block mb-0 fs-5">
-                            <%= heroPost.content.substring(0, 150) %>...
+                        <p class="mb-0 text-white-50">
+                            <%- heroPost.content.replace(/<[^>]*>?/gm, '').substring(0, 150) %>...
                         </p>
                     </div>
                 </a>
